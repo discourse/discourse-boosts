@@ -36,7 +36,7 @@ describe "Flagging a boost" do
 
     review_page.select_bundled_action(reviewable, "boost-agree_and_delete", bundle_index: 1)
 
-    expect(review_page).to have_reviewable_with_approved_status(reviewable)
+    expect(review_page).to have_reviewable_with_problem_confirmed_status(reviewable)
 
     sign_in(flagger)
 
