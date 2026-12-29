@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "../support/api_schema_matcher"
+require_relative "../../support/api_schema_matcher"
 
 RSpec.describe DiscourseBoosts::BoostsController do
   fab!(:current_user) { Fabricate(:user, refresh_auto_groups: true) }
@@ -34,7 +34,7 @@ RSpec.describe DiscourseBoosts::BoostsController do
     context "when logged in" do
       before { sign_in(current_user) }
 
-      it "works" do
+      it "creates a boost" do
         post "/discourse-boosts/posts/#{target_post.id}/boosts.json", params: { raw: "🎉" }
 
         expect(response.status).to eq(200)
@@ -174,7 +174,7 @@ RSpec.describe DiscourseBoosts::BoostsController do
     context "when logged in" do
       before { sign_in(current_user) }
 
-      it "works" do
+      it "deletes the boost" do
         delete "/discourse-boosts/boosts/#{boost.id}.json"
 
         expect(response.status).to eq(204)
@@ -201,7 +201,7 @@ RSpec.describe DiscourseBoosts::BoostsController do
         fab!(:current_user, :admin)
         fab!(:boost) { Fabricate(:boost, post: target_post, user: post_author) }
 
-        it "works" do
+        it "deletes another user's boost" do
           delete "/discourse-boosts/boosts/#{boost.id}.json"
           expect(response.status).to eq(204)
         end
@@ -239,7 +239,7 @@ RSpec.describe DiscourseBoosts::BoostsController do
     context "when logged in" do
       before { sign_in(current_user) }
 
-      it "works" do
+      it "flags the boost" do
         post "/discourse-boosts/boosts/#{boost.id}/flags.json",
              params: {
                flag_type_id: ReviewableScore.types[:spam],
